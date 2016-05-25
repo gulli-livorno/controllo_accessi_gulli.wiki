@@ -11,3 +11,5 @@ I messaggi di ingresso e uscita vengono inviati tramite una linea seriale ad un 
 * Stefano Baldacci
 * Fabrizio Carrai
 
+...aggiunte il vostro nome...
+
