@@ -6,11 +6,13 @@ ___Un progetto del Gruppo Utenti Linux di Livorno___
 
 L'unità basata su Arduino ha il compito di rilevare gli accessi sia in entrata che in uscita dall'ambiente. L'unità deve quindi comunicare al PC i movimenti che sono stati rilevati. Il PC provvederà quindi alla registrazione ed a mostrare i dati. Nella versione attuale i dispositivi comunicano tramite una semplice linea seriale RS232. La progettazione della comunicazione fra i due dispositivi deve prevedere anche alcune conidzioni di errore. L'unità basata su Arduino è alimentata a batterie ed il suo funzionamento è piuttosto indipendente dal PC. Quest'ultimo potrebbe scollegarsi, spengersi o comunque perdere il collegamento con l'unità Arduino che nel frattempo continuerebbe il suo normale funzionamento.
 
+![](https://github.com/gulli-livorno/controllo_accessi_gulli/blob/master/screenshots/conacc_system1.png)
+
 La tabella di seguito definisce i messaggi scambiati fra le unità. I messaggi di risposta inclusi fra parantesi quadre sono opzionali, l'unità che riceve il msg potrebbe non usarli.
 
 Tutti i messaggi sono preceduti da una marca temporale nel formato dd-mm-yyy hh:mm:ss. La data è separata dal comando da una virgola. I messaggi terminano con <CR> e <LF>, es:
 
-01-01-2004 12:34:56,IN 123<CR><LF>
+`01-01-2004 12:34:56,IN 123<CR><LF>`
 
 |Origine|Messaggio|Descrizione|Risposta|Descrizione|Note|
 |-------|---------|--------------------|--------|-----------|----|
