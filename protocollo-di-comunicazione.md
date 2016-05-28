@@ -22,4 +22,12 @@ Tutti i messaggi sono preceduti da una marca temporale nel formato dd-mm-yyy hh:
 |PC|UNAME sss|Messaggio di identificazione dell'unità inviato all'inizio del programma sul PC|||GULLI-Controllo Accessi- PC v1.0|
 
 
+### Esempio di comunicazione fra le unità (la marca temporale è stata omessa per semplicità):
+
+|Arduino|PC|Note|
+|-------|------|----|
+|UNAME,GULLI-Controllo Accessi- Arduino v1.0||Accensione (o reset) dell' Arduino|
+||UNAME,GULLI-Controllo Accessi- PC v1.0|Accensione (o reset) del programma su PC|
+
+
 
