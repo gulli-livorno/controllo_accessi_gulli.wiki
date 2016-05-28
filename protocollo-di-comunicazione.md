@@ -14,20 +14,33 @@ Tutti i messaggi sono preceduti da una marca temporale nel formato dd-mm-yyy hh:
 
 |Origine|Messaggio|Descrizione|Risposta|Descrizione|Note|
 |-------|---------|--------------------|--------|-----------|----|
-|Arduino|IN nnn |Rilevato uno o più ingressi. Il numero nnn è il numero di ingressi riconosciuti dall'ultimo ACKIN del PC.|[ACKIN xxx]|Messaggio ricevuto|Arduino dovrà aggiornare il contatore degli ingressi considerando il numero effettivamente registrato dal PC. Se il PC non inviasse l' ACKIN, Arduino continuerà ad inviare messaggi con un valore xxx incrementale|
-|Arduino|OUT nnn |Rilevato una o più uscite. Il numero nnn è il numero di uscite riconosciute dall'ultimo ACKOUT del PC.|[ACKOUT xxx]|Messaggio ricevuto|Arduino dovrà resettare il contatore degli ingressi. Se il PC non inviasse l' ACKOUT, Arduino continuerà ad inviare messaggi con un valore xxx incrementale|
+|Arduino|IN nnn |Rilevato uno o più ingressi. Il numero nnn è il numero di ingressi riconosciuti dall'ultimo ACKIN del PC.|[ACKIN xxx]|Messaggio ricevuto|Arduino dovrà aggiornare il contatore degli ingressi considerando il numero effettivamente registrato dal PC. Se il PC non inviasse l' ACKIN, Arduino continuerà ad inviare messaggi con un valore nnn incrementale|
+|Arduino|OUT nnn |Rilevato una o più uscite. Il numero nnn è il numero di uscite riconosciute dall'ultimo ACKOUT del PC.|[ACKOUT xxx]|Messaggio ricevuto|Arduino dovrà resettare il contatore degli ingressi. Se il PC non inviasse l' ACKOUT, Arduino continuerà ad inviare messaggi con un valore nnn incrementale|
 |PC|SETTIME dd-mm-yyy hh:mm:s|Impostazione dell'orologio dell'Arduino|ACK|Orologio impostato correttamente||
 |PC|GETTIME|Lettura dell'orologio dell'Arduino|GETTIME dd-mm-yyy hh:mm:s|Ora corrente dell'Arduino||
 |Arduino|UNAME sss|Messaggio di identificazione dell'unità inviato all'accensione|||GULLI-Controllo Accessi- Arduino v1.0|
 |PC|UNAME sss|Messaggio di identificazione dell'unità inviato all'inizio del programma sul PC|||GULLI-Controllo Accessi- PC v1.0|
 
 
-### Esempio di comunicazione fra le unità (la marca temporale è stata omessa per semplicità):
+### Esempio di comunicazione fra le unità 
+(la marca temporale è stata omessa per semplicità):
 
 |Arduino|PC|Note|
 |-------|------|----|
 |UNAME,GULLI-Controllo Accessi- Arduino v1.0||Accensione (o reset) dell' Arduino|
-||UNAME,GULLI-Controllo Accessi- PC v1.0|Accensione (o reset) del programma su PC|
-
-
-
+||UNAME,GULLI-Controllo Accessi- PC v1.0|Accensione (o riavvio) del programma su PC|
+|IN 001||Primo ingresso|
+||ACKIN 001|Riconosciuto primo ingresso|
+|IN 001||Nuovo ingresso|
+||ACKIN 001|Riconosciuto nuovo ingresso|
+|IN 001||Nuovo ingresso|
+|IN 002||Nuovo ingresso|
+|IN 003||Nuovo ingresso|
+||ACKIN 003|Riconosciuti ultimi tre ingresso|
+|IN 001||Nuovo ingresso|
+|IN 002||Nuovo ingresso|
+|IN 003||Nuovo ingresso|
+|IN 004||Nuovo ingresso|
+||ACKIN 002|Riconosciuti primi due ingressi, per qualche motivo i messaggi del 3° e 4° ingresso non sono stati ricevuti. Sono entrate quattro persone, 2 sono state riconosciute dal PC, il contatore interno dell'Arduino ricorda ancora 2 ingressi|
+|IN 003||Nuovo ingresso, tre da riconoscere|
+||ACKIN 003|Riconosciuti gli ultimi tre ingressi|
