@@ -18,7 +18,7 @@ Tutti i messaggi sono preceduti da una marca temporale nel formato dd-mm-yyy hh:
 |-------|---------|--------------------|--------|-----------|----|
 |Arduino|IN nnn |Rilevato uno o più ingressi. Il numero nnn è il numero di ingressi riconosciuti dall'ultimo ACKIN del PC.|[ACKIN xxx]|Messaggio ricevuto|Arduino dovrà aggiornare il contatore degli ingressi considerando il numero effettivamente registrato dal PC. Se il PC non inviasse l' ACKIN, Arduino continuerà ad inviare messaggi con un valore nnn incrementale|
 |Arduino|OUT nnn |Rilevato una o più uscite. Il numero nnn è il numero di uscite riconosciute dall'ultimo ACKOUT del PC.|[ACKOUT xxx]|Messaggio ricevuto|Arduino dovrà resettare il contatore degli ingressi. Se il PC non inviasse l' ACKOUT, Arduino continuerà ad inviare messaggi con un valore nnn incrementale|
-|PC|SETTIME dd-mm-yyy hh:mm:s|Impostazione dell'orologio dell'Arduino|ACK|Orologio impostato correttamente||
+|PC|SETTIME dd-mm-yyy hh:mm:s|Impostazione dell'orologio dell'Arduino|ACK|Orologio impostato correttamente|| Arduino non ha un orologio interno e non è necessario che sia mantenuta la data nel formato completo. Basta che PC mandi un *timestamp* tipo Unix ed Arduino lo aggiorni e lo ritrasmetta quando necessario. Questo semplifica molto la gestione.
 |PC|GETTIME|Lettura dell'orologio dell'Arduino|GETTIME dd-mm-yyy hh:mm:s|Ora corrente dell'Arduino||
 |Arduino|UNAME sss|Messaggio di identificazione dell'unità inviato all'accensione|||GULLI-Controllo Accessi- Arduino v1.0|
 |PC|UNAME sss|Messaggio di identificazione dell'unità inviato all'inizio del programma sul PC|||GULLI-Controllo Accessi- PC v1.0|
